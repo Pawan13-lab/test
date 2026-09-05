@@ -26,6 +26,25 @@ Instead of encouraging users to continuously watch recommended videos, LearnPath
 * PostgreSQL persistence
 * Secure backend API
 
+## Production Deployment
+
+The frontend uses the local Vite proxy by default. For a separately hosted backend, set this frontend build variable in your hosting provider:
+
+```text
+VITE_API_URL=https://api.yourdomain.com/api
+```
+
+Set these variables on the backend host instead. Do not commit their values to GitHub:
+
+```text
+DATABASE_URL=your_postgres_connection_string
+JWT_SECRET=your_secure_secret
+CORS_ORIGIN=https://yourdomain.com
+YOUTUBE_API_KEY=your_youtube_key
+OPENAI_API_KEY=your_ai_key
+```
+
+Use `https://yourdomain.com` for the frontend and `https://api.yourdomain.com` for the backend API.
 ## Tech Stack
 
 ### Frontend

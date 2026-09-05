@@ -1,7 +1,8 @@
 import { YouTubeVideoResult } from '../types';
 import { mockVideos } from '../data/mockData';
+import { API_ROOT } from './apiConfig';
 
-const API_BASE = '/api/youtube';
+const API_BASE = `${API_ROOT}/youtube`;
 
 /** Error codes the backend can return. */
 type ApiErrorCode = 'quota_exceeded' | 'not_configured' | 'internal_error';

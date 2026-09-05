@@ -1,4 +1,6 @@
-const API_BASE = 'http://localhost:3001/api';
+import { API_ROOT } from './apiConfig';
+
+const API_BASE = API_ROOT;
 
 export interface ApiErrorResponse {
   error?: {
