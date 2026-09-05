@@ -15,13 +15,16 @@ import { checkDatabaseConnection, isDatabaseConnected } from './db';
 
 const app = express();
 const PORT = parseInt(process.env.PORT ?? '3001', 10);
-const CORS_ORIGIN = process.env.CORS_ORIGIN ?? 'http://localhost:5173';
+const CORS_ORIGINS = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 // ─── Middleware ────────────────────────────────────────────────────────────────
 
 app.use(
   cors({
-    origin: CORS_ORIGIN,
+    origin: CORS_ORIGINS.length === 1 ? CORS_ORIGINS[0] : CORS_ORIGINS,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
@@ -79,7 +82,7 @@ app.listen(PORT, async () => {
 
   console.log(`\n🎓 LearnPath API Server`);
   console.log(`   Listening on: http://localhost:${PORT}`);
-  console.log(`   CORS origin:  ${CORS_ORIGIN} (credentials: true)`);
+  console.log(`   CORS origins: ${CORS_ORIGINS.join(', ')} (credentials: true)`);
   console.log(`   Database:     ${dbOk ? '✅ PostgreSQL Connected' : '⚠️  PostgreSQL Unreachable (run docker compose up -d)'}`);
   console.log(`   YouTube API:  ${hasYTKey ? '✅ Configured' : '⚠️  Not configured (mock mode)'}`);
   console.log(`   OpenAI API:   ${hasAIKey ? `✅ Configured (${process.env.OPENAI_MODEL ?? 'gpt-4o-mini'})` : '⚠️  Not configured'}`);

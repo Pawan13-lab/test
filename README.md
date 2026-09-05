@@ -45,6 +45,16 @@ OPENAI_API_KEY=your_ai_key
 ```
 
 Use `https://yourdomain.com` for the frontend and `https://api.yourdomain.com` for the backend API.
+
+### Docker Deployment
+
+For a single-server deployment, copy `.env.production.example` to `.env`, replace every placeholder, then run:
+
+```powershell
+docker compose -f docker-compose.production.yml up -d --build
+```
+
+The included Nginx container serves the frontend and proxies `/api` to the backend. Point your domain's DNS `A` record to the server's public IP, then add HTTPS using your hosting provider or a reverse proxy such as Caddy or Nginx with Let's Encrypt.
 ## Tech Stack
 
 ### Frontend
