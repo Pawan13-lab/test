@@ -1,0 +1,8 @@
+# Environment variables — NEVER commit this file
+.env
+
+# Compiled output
+dist/
+
+# Dependencies
+node_modules/
