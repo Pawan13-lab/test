@@ -1,215 +1,179 @@
 # LearnPath
 
-> A learning-first alternative to YouTube.
+LearnPath is a learning-first alternative to YouTube built for focused study, roadmap-based progression, and structured learning outcomes.
 
-LearnPath combines the content library of YouTube with structured learning paths, progress tracking, notes, quizzes, and AI-assisted learning.
+Instead of endless feed scrolling, the app turns videos into guided learning sessions with progress tracking, notes, quizzes, and AI-assisted tutoring.
 
-Instead of encouraging users to continuously watch recommended videos, LearnPath is designed around a simple principle:
+## Highlights
 
-**Learn → Practice → Complete → Unlock the Next Topic**
+- Structured learning paths with prerequisite-based unlocks
+- Guest mode with local persistence for immediate use
+- Cloud migration to PostgreSQL once the user signs up
+- Video study workspace with notes and reflection prompts
+- Quiz and progress tracking for each topic
+- AI-powered learning support for notes and explanations
 
-## Features
-
-* Real YouTube educational video search
-* Structured learning roadmaps
-* Manual roadmap creation
-* AI-generated learning paths
-* Prerequisite-based topic unlocking
-* Learning progress tracking
-* Video completion tracking
-* Side-by-side video and notes workspace
-* Notes and reflections
-* Quizzes and practice
-* AI Video Tutor
-* AI-assisted notes
-* User accounts
-* PostgreSQL persistence
-* Secure backend API
-
-## Production Deployment
-
-The frontend uses the local Vite proxy by default. For a separately hosted backend, set this frontend build variable in your hosting provider:
-
-```text
-VITE_API_URL=https://api.yourdomain.com/api
-```
-
-Set these variables on the backend host instead. Do not commit their values to GitHub:
-
-```text
-DATABASE_URL=your_postgres_connection_string
-JWT_SECRET=your_secure_secret
-CORS_ORIGIN=https://yourdomain.com
-YOUTUBE_API_KEY=your_youtube_key
-OPENAI_API_KEY=your_ai_key
-```
-
-Use `https://yourdomain.com` for the frontend and `https://api.yourdomain.com` for the backend API.
-
-### Docker Deployment
-
-For a single-server deployment, copy `.env.production.example` to `.env`, replace every placeholder, then run:
-
-```powershell
-docker compose -f docker-compose.production.yml up -d --build
-```
-
-The included Nginx container serves the frontend and proxies `/api` to the backend. Point your domain's DNS `A` record to the server's public IP, then add HTTPS using your hosting provider or a reverse proxy such as Caddy or Nginx with Let's Encrypt.
 ## Tech Stack
 
 ### Frontend
-
-* React
-* TypeScript
-* Tailwind CSS
-* React Router
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
 
 ### Backend
+- Node.js
+- Express
+- TypeScript
+- Prisma ORM
+- PostgreSQL
 
-* Node.js
-* TypeScript
-* REST API
-
-### Database
-
-* PostgreSQL
-* Prisma ORM
-
-### External Services
-
-* YouTube Data API
-* OpenAI API
+### Integrations
+- YouTube Data API
+- OpenAI-compatible API
+- JWT-based authentication
 
 ## Project Structure
 
 ```text
-learnpath/
-├── client/
-│   ├── src/
-│   └── ...
-│
+test/
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tailwind.config.js
+├── postcss.config.js
+├── src/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   ├── services/
+│   └── types/
 ├── server/
-│   ├── src/
+│   ├── package.json
+│   ├── tsconfig.json
 │   ├── prisma/
+│   ├── src/
+│   ├── .env
 │   ├── .env.example
-│   └── ...
-│
-├── .gitignore
-├── README.md
-└── ...
+│   └── test-auth-isolation.ts
+├── docker-compose.yml
+├── Dockerfile
+├── nginx.conf
+└── README.md
 ```
 
-## Getting Started
+## Prerequisites
 
-### 1. Clone the repository
+- Node.js 18+
+- npm
+- Docker Desktop (recommended for PostgreSQL)
+- A YouTube Data API key
+- An OpenAI-compatible API key if AI features are enabled
 
-```bash
-git clone https://github.com/YOUR_USERNAME/LearnPath.git
-cd LearnPath
-```
+## Setup
 
-### 2. Install dependencies
+### 1. Install dependencies
+
+From the project root:
 
 ```bash
 npm install
 ```
 
-If the frontend and backend use separate package files, install their dependencies as required by the project structure.
+Then install the backend dependencies:
 
-### 3. Configure environment variables
-
-Create:
-
-```text
-server/.env
+```bash
+cd server
+npm install
 ```
 
-based on:
+### 2. Configure environment variables
 
-```text
-server/.env.example
+Copy the example environment file:
+
+```bash
+cd server
+copy .env.example .env
 ```
 
-Example:
+Then update the values in `server/.env`:
 
 ```env
-DATABASE_URL=
-YOUTUBE_API_KEY=
-OPENAI_API_KEY=
-OPENAI_MODEL=
+DATABASE_URL="postgresql://learnpath:learnpath_password@localhost:5432/learnpath?schema=public"
+YOUTUBE_API_KEY=your_youtube_api_key_here
+JWT_SECRET=your_secure_jwt_secret_here
+CORS_ORIGIN=http://localhost:5173
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4o-mini
 ```
 
-**Never commit `.env` to GitHub.**
+> The app is configured to work with a local PostgreSQL database using Docker.
 
-### 4. Start PostgreSQL
+### 3. Start PostgreSQL
 
-If the project uses Docker:
+From the project root:
 
 ```bash
 docker compose up -d
 ```
 
-### 5. Generate the database client
+### 4. Run Prisma generate and migrations
 
 ```bash
+cd server
 npx prisma generate
-```
-
-### 6. Run database migrations
-
-```bash
 npx prisma migrate dev
 ```
 
-### 7. Start LearnPath
+### 5. Start the app
+
+Start the backend:
 
 ```bash
+cd server
 npm run dev
 ```
 
-The exact commands may differ depending on the current project configuration.
+Start the frontend in a second terminal:
 
-## API Keys
-
-LearnPath uses external APIs for content and AI functionality.
-
-### YouTube
-
-The YouTube API key must remain on the server.
-
-```env
-YOUTUBE_API_KEY=your_key_here
+```bash
+cd test
+npm run dev
 ```
 
-### OpenAI
+The frontend typically runs on `http://localhost:5173` and the backend on `http://localhost:3001`.
 
-The OpenAI API key must also remain on the server.
+## Development Notes
 
-```env
-OPENAI_API_KEY=your_key_here
+- The frontend uses Vite and is intended to run separately from the backend.
+- The backend exposes REST endpoints for auth, notes, roadmaps, AI, progress, and YouTube content.
+- Guest mode works without login and stores data locally in the browser.
+- User signup/login can trigger migration of local guest data into the database.
+
+## Useful Scripts
+
+### Root frontend
+
+```bash
+npm run dev
+npm run build
 ```
 
-Never put these keys directly into React components or other frontend code.
+### Backend
 
-## Database
+```bash
+cd server
+npm run dev
+npm run build
+npm run db:migrate
+```
 
-LearnPath uses PostgreSQL to store account and learning data.
+## License
 
-Examples of stored data include:
-
-* users
-* roadmaps
-* roadmap nodes
-* prerequisites
-* video references
-* learning progress
-* notes
-* reflections
-* quizzes
-* quiz results
-* learning activity
-
-## Learning Model
+This project is for local development and learning purposes unless a separate license is added by the project owner.
 
 A roadmap is organized as a prerequisite graph.
 

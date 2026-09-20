@@ -198,8 +198,9 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             return merged.length > 0 ? merged : prev;
           });
         }
-      } catch (e) {
-        console.warn('Could not sync roadmaps from backend:', e);
+      } catch (e: any) {
+        // Silently ignore DB-offline errors — they are expected in local dev without Docker
+        if (e?.status !== 503) console.warn('Could not sync roadmaps from backend:', e);
       }
 
       try {
@@ -213,8 +214,8 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             inProgressNodes: Array.from(new Set([...prev.inProgressNodes, ...(progRes.progress.inProgressNodes || [])])),
           }));
         }
-      } catch (e) {
-        console.warn('Could not sync progress from backend:', e);
+      } catch (e: any) {
+        if (e?.status !== 503) console.warn('Could not sync progress from backend:', e);
       }
 
       try {
@@ -227,8 +228,8 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             return [...notesRes.notes, ...prev.filter(n => !notesRes.notes.some(bn => bn.id === n.id))];
           });
         }
-      } catch (e) {
-        console.warn('Could not sync notes from backend:', e);
+      } catch (e: any) {
+        if (e?.status !== 503) console.warn('Could not sync notes from backend:', e);
       }
 
       try {
@@ -242,8 +243,8 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             return [...quizRes.results, ...prev.filter(r => !remoteKeys.has(makeKey(r)))];
           });
         }
-      } catch (e) {
-        console.warn('Could not sync quiz results from backend:', e);
+      } catch (e: any) {
+        if (e?.status !== 503) console.warn('Could not sync quiz results from backend:', e);
       }
     }
 

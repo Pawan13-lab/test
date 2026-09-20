@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Palette,
@@ -15,11 +15,29 @@ export const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, logout, updateProfile, changePassword } = useAuth();
 
-  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>(() => {
+    return (localStorage.getItem('learnpath_theme') as 'light' | 'dark' | 'system') || 'light';
+  });
   const [dailyTarget, setDailyTarget] = useState<number>(25);
   const [hideDistractions, setHideDistractions] = useState<boolean>(true);
   const [pauseNotifications, setPauseNotifications] = useState<boolean>(true);
   const [savedFeedback, setSavedFeedback] = useState<boolean>(false);
+
+  useEffect(() => {
+    localStorage.setItem('learnpath_theme', theme);
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else if (theme === 'light') {
+      root.classList.remove('dark');
+    } else {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    }
+  }, [theme]);
 
   // Account management state
   const [showEditProfile, setShowEditProfile] = useState(false);
@@ -296,7 +314,7 @@ export const SettingsPage: React.FC = () => {
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
                       placeholder="Your Full Name"
-                      className="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 flex-1 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
+                      className="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 flex-1 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                     />
                     <button
                       onClick={handleUpdateProfile}
@@ -324,14 +342,14 @@ export const SettingsPage: React.FC = () => {
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Current Password"
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                     />
                     <input
                       type="password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="New Password (min. 8 characters)"
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                     />
                     <button
                       onClick={handleChangePassword}

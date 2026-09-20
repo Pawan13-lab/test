@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { LearningProvider } from './context/LearningContext';
@@ -16,6 +16,22 @@ import { RegisterPage } from './pages/RegisterPage';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 
 export const App: React.FC = () => {
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('learnpath_theme') || 'light';
+    const root = document.documentElement;
+    if (savedTheme === 'dark') {
+      root.classList.add('dark');
+    } else if (savedTheme === 'light') {
+      root.classList.remove('dark');
+    } else {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    }
+  }, []);
+
   return (
     <AuthProvider>
       <LearningProvider>
@@ -56,14 +72,7 @@ export const App: React.FC = () => {
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="settings"
-                element={
-                  <ProtectedRoute>
-                    <SettingsPage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="settings" element={<SettingsPage />} />
 
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

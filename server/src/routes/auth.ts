@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '../db';
 import { generateToken, setAuthCookie, clearAuthCookie, requireAuth } from '../middleware/auth';
 import { authLimiter } from '../middleware/rateLimiter';
+import { requireDb } from '../middleware/requireDb';
 
 const router = Router();
 
@@ -10,7 +11,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // ─── POST /api/auth/register ───────────────────────────────────────────────────
 
-router.post('/register', authLimiter, async (req: Request, res: Response) => {
+router.post('/register', authLimiter, requireDb, async (req: Request, res: Response) => {
   try {
     const { name, email, password } = req.body;
 
@@ -75,7 +76,7 @@ router.post('/register', authLimiter, async (req: Request, res: Response) => {
 
 // ─── POST /api/auth/login ──────────────────────────────────────────────────────
 
-router.post('/login', authLimiter, async (req: Request, res: Response) => {
+router.post('/login', authLimiter, requireDb, async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body;
 

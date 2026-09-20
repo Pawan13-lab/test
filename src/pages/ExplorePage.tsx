@@ -166,12 +166,16 @@ export const ExplorePage: React.FC = () => {
             <p className="font-semibold text-amber-950">
               {apiError.code === 'quota_exceeded'
                 ? 'YouTube API quota temporarily reached'
-                : 'YouTube API is not configured'}
+                : apiError.code === 'network_error'
+                  ? 'Video service is unavailable'
+                  : 'YouTube API is not configured'}
             </p>
             <p className="text-amber-800 mt-0.5">
               {apiError.code === 'quota_exceeded'
                 ? 'Showing demo learning resources. Video search will be restored once the quota resets.'
-                : 'Showing demo learning resources. Add your YOUTUBE_API_KEY in server/.env to search live YouTube videos.'}
+                : apiError.code === 'network_error'
+                  ? apiError.message
+                  : 'Showing demo learning resources. Add your YOUTUBE_API_KEY in server/.env to search live YouTube videos.'}
             </p>
           </div>
         </div>

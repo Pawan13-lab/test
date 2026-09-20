@@ -6,7 +6,8 @@ let isDbConnected = false;
 export function getPrisma(): PrismaClient {
   if (!prismaInstance) {
     prismaInstance = new PrismaClient({
-      log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+      errorFormat: 'minimal',
+      log: process.env.NODE_ENV === 'development' ? ['warn'] : [],
     });
   }
   return prismaInstance;
@@ -20,8 +21,8 @@ export async function checkDatabaseConnection(): Promise<boolean> {
     return true;
   } catch (err: unknown) {
     isDbConnected = false;
-    console.warn('[Database] PostgreSQL is not reachable at DATABASE_URL.');
-    console.warn('[Database] Run "docker compose up -d" to start PostgreSQL, or check server/.env');
+    console.warn('[Database] PostgreSQL is not running at DATABASE_URL (localhost:5432).');
+    console.warn('[Database] Server is operating in offline/demo mode. (To enable cloud database, start PostgreSQL or run Docker).');
     return false;
   }
 }

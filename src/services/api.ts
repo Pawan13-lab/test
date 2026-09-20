@@ -58,7 +58,8 @@ export async function searchYouTube(
       results: getMockFallback(query),
       error: {
         code: 'network_error',
-        message: 'YouTube API is not configured. Showing demo learning resources.',
+        message:
+          'The video service is unavailable. Start the backend with `cd server && npm run dev` to search live YouTube videos.',
         useMockFallback: true,
       },
     };

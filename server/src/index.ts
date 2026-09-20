@@ -12,6 +12,7 @@ import quizzesRouter from './routes/quizzes';
 import activityRouter from './routes/activity';
 import migrationRouter from './routes/migration';
 import { checkDatabaseConnection, isDatabaseConnected } from './db';
+import { requireDb } from './middleware/requireDb';
 
 const app = express();
 const PORT = parseInt(process.env.PORT ?? '3001', 10);
@@ -37,12 +38,12 @@ app.use(cookieParser());
 // ─── Routes ───────────────────────────────────────────────────────────────────
 
 app.use('/api/auth', authRouter);
-app.use('/api/roadmaps', roadmapsRouter);
-app.use('/api/progress', progressRouter);
-app.use('/api/notes', notesRouter);
-app.use('/api/quiz-results', quizzesRouter);
-app.use('/api/activity', activityRouter);
-app.use('/api/migration', migrationRouter);
+app.use('/api/roadmaps', requireDb, roadmapsRouter);
+app.use('/api/progress', requireDb, progressRouter);
+app.use('/api/notes', requireDb, notesRouter);
+app.use('/api/quiz-results', requireDb, quizzesRouter);
+app.use('/api/activity', requireDb, activityRouter);
+app.use('/api/migration', requireDb, migrationRouter);
 app.use('/api/youtube', youtubeRouter);
 app.use('/api/ai', aiRouter);
 

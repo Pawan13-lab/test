@@ -1,19 +1,20 @@
 import React, { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useParams } from 'react-router-dom';
 import { useLearning } from '../context/LearningContext';
 import { RoadmapTree } from '../components/roadmap/RoadmapTree';
 
 export const RoadmapsPage: React.FC = () => {
   const [searchParams] = useSearchParams();
+  const { roadmapId } = useParams<{ roadmapId?: string }>();
   const { roadmaps, activeRoadmap, setActiveRoadmapId } = useLearning();
 
-  const idParam = searchParams.get('id');
+  const targetId = roadmapId || searchParams.get('id');
 
   useEffect(() => {
-    if (idParam && roadmaps.some((r) => r.id === idParam)) {
-      setActiveRoadmapId(idParam);
+    if (targetId && roadmaps.some((r) => r.id === targetId)) {
+      setActiveRoadmapId(targetId);
     }
-  }, [idParam, roadmaps, setActiveRoadmapId]);
+  }, [targetId, roadmaps, setActiveRoadmapId]);
 
   return (
     <div className="py-2">
