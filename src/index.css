@@ -58,6 +58,60 @@
   }
 }
 
+/* ─── Path / Winding Road Styles ──────────────────────────────────────────── */
+
+/* The 3D "chunky" bottom-shadow press effect. translateY moves the button
+   down and the box-shadow is zeroed to simulate pressing a physical button. */
+.path-btn {
+  transition: transform 75ms ease-out, box-shadow 75ms ease-out;
+}
+.path-btn:active {
+  transform: translateY(4px) !important;
+  box-shadow: none !important;
+}
+
+/* Dashed vertical spine connecting nodes */
+.path-spine {
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #cbd5e1 0px,
+    #cbd5e1 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Unit banner sticky (sticks below the fixed TopHeader ~57px) */
+.unit-banner-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* ─── prefers-reduced-motion ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-nodeBounce {
+    animation: none !important;
+  }
+  .animate-popIn {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-floatIn {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .animate-pathNodePop {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .path-btn {
+    transition: none !important;
+  }
+}
+
 @layer utilities {
   .animate-fadeIn {
     animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -70,4 +124,5 @@
     -webkit-backdrop-filter: blur(2px);
   }
 }
+
 

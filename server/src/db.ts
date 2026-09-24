@@ -21,8 +21,8 @@ export async function checkDatabaseConnection(): Promise<boolean> {
     return true;
   } catch (err: unknown) {
     isDbConnected = false;
-    console.warn('[Database] PostgreSQL is not running at DATABASE_URL (localhost:5432).');
-    console.warn('[Database] Server is operating in offline/demo mode. (To enable cloud database, start PostgreSQL or run Docker).');
+    console.warn('[Database] Could not connect to database at DATABASE_URL:', err);
+    console.warn('[Database] Server is operating in offline/demo mode.');
     return false;
   }
 }
